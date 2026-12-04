@@ -9,7 +9,7 @@
 | Part | Role |
 |---|---|
 | Waveshare ESP32-S3 Zero | Main controller |
-| MPU-6050 / GY-521 | Accelerometer — the primary sensor |
+| MPU-6050 / GY-521 | Accelerometer: the primary sensor |
 | HX711 | Load cell amplifier (Phase 2) |
 | Load cell | Bolt clamping force (Phase 2, not yet connected) |
 | MicroSD card module | Logging raw captures |
@@ -31,7 +31,7 @@ I2C runs at 400 kHz, not the 100 kHz Arduino default. At 1000 samples a second
 there isn't enough time in a millisecond to move six bytes over a 100 kHz bus with
 any margin.
 
-The MPU was originally wired to GPIO 6 and 7 — the earlier test sketch still shows
+The MPU was originally wired to GPIO 6 and 7: the earlier test sketch still shows
 that. It moved to 8 and 9 during the high-rate work.
 
 ## Board note
@@ -46,7 +46,7 @@ is 260 Hz. More usable range.
 
 ## Assembly
 
-Everything is soldered onto perfboard rather than breadboarded — vibration testing
+Everything is soldered onto perfboard rather than breadboarded: vibration testing
 and jumper wires don't mix.
 
 [Video: soldering the headers](../media/videos/soldering-headers-01.mp4) ·
@@ -73,9 +73,9 @@ HTML schematic are all in [`hardware/`](../hardware/) and
 
 | Component | Status |
 |---|---|
-| ESP32-S3 | Tested — heartbeat sketch passes |
-| MPU accelerometer | Tested — reads correctly, verified 1000 Hz |
-| MicroSD module | Tested — reads and writes |
+| ESP32-S3 | Tested: heartbeat sketch passes |
+| MPU accelerometer | Tested: reads correctly, verified 1000 Hz |
+| MicroSD module | Tested: reads and writes |
 | HX711 | **Not tested** |
 | Motor driver | **Not tested** |
 | Load cell | **Not connected** |
