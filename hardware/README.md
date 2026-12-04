@@ -34,7 +34,7 @@ The electronics are soldered onto perfboard rather than left on a breadboard, si
 |---|---|
 | [`schematic/`](schematic/) | As-built schematic and circuit photos |
 | [`wiring.drawio`](wiring.drawio) | Editable wiring diagram |
-| [`RailGuard_BOM_AsBuilt.xlsx`](RailGuard_BOM_AsBuilt.xlsx) | Parts list — only what's in the final build, not everything purchased |
+| [`RailGuard_BOM_AsBuilt.xlsx`](RailGuard_BOM_AsBuilt.xlsx) | Parts list: only what's in the final build, not everything purchased |
 | [`track_drawings.pdf`](track_drawings.pdf) | Track and joint drawings |
 | [`track_3d_model.html`](track_3d_model.html) | 3D model of the track |
 
@@ -45,4 +45,4 @@ The electronics are soldered onto perfboard rather than left on a breadboard, si
 - Accelerometer: tested
 - SD card: tested
 - Motor vibration: confirmed
-- HX711 + load cell: soldered, not yet calibrated — the project's future scope (see the [root README](../README.md))
+- HX711 + load cell: soldered, not yet calibrated, the project's future scope (see the [root README](../README.md))
