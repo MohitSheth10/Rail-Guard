@@ -7,7 +7,7 @@
 ## The problem
 
 Rails come in fixed lengths. Where two lengths meet, they're joined by a
-**fishplate** — a steel bar laid against the web of both rails and bolted through,
+**fishplate**: a steel bar laid against the web of both rails and bolted through,
 usually with four or six bolts. It holds the two rail ends in line so a wheel can
 cross the gap without dropping.
 
@@ -16,7 +16,7 @@ length back and forth, and over enough cycles the nuts back off. A loose fishpla
 joint lets the rail ends move independently. The gap opens, the alignment goes, and
 the joint starts hammering itself apart under every wheel.
 
-Joint failures are a known cause of derailments. They're also slow — a bolt doesn't
+Joint failures are a known cause of derailments. They're also slow: a bolt doesn't
 loosen overnight, which means there's a long window where the problem exists and
 could be found.
 
@@ -35,7 +35,7 @@ Put an accelerometer on something that's already travelling the line and let it
 listen.
 
 A wheel crossing a tight joint and a wheel crossing a loose joint don't sound the
-same. The loose one has more movement in it — the rail ends shift against each
+same. The loose one has more movement in it: the rail ends shift against each
 other, and the impact is sharper and less damped. That difference shows up in the
 vibration signal.
 
@@ -57,9 +57,9 @@ If the model can tell a loose bolt from a tight one, the principle holds.
 
 ## What already exists
 
-Worth being honest about what's new here and what isn't.
+What's new here and what isn't:
 
-Vibration-based bolt-looseness detection is an active research area — there's a
+Vibration-based bolt-looseness detection is an active research area: there's a
 reasonable body of published work on using accelerometers and machine learning to
 detect loose bolted joints, mostly in structural engineering rather than rail.
 Commercially, companies like Sperry Rail run dedicated inspection vehicles, and
@@ -69,7 +69,7 @@ What those have in common is that they're dedicated inspection equipment. The an
 here is a cheap sensor on ordinary rolling stock, aimed specifically at the
 fishplate joint.
 
-A proper literature review is still outstanding — 5 to 8 papers, noting for each
+A proper literature review is still outstanding: 5 to 8 papers, noting for each
 what sensor was used, what was measured, and how well it worked. That's the next
 research task.
 
