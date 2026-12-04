@@ -6,7 +6,7 @@ More by Mohit: [AURA Humanoid](https://github.com/MohitSheth10/Humanoid-Bot) · 
 
 A bench-scale prototype that puts an accelerometer on a bolted rail joint, shakes the joint with a motor standing in for a passing train, and decides, automatically, from the vibration signal alone, whether the joint is securely bolted or not.
 
-**In plain terms:** I designed and built this alone. I put a sensor on a bench-scale rail joint, recorded how it vibrates with 0 to 4 bolts tight, and wrote software that calls the joint TIGHT or LOOSE live from the vibration alone. The test data supported the hypothesis, which points to a possible real-world use.
+**Summary:** Solo project. I designed and built the rig, recorded how a bench-scale rail joint vibrates with 0 to 4 bolts tight, and wrote software that calls the joint TIGHT or LOOSE live from the vibration alone. The test data supported the hypothesis, which suggests a possible real-world use.
 
 ---
 
@@ -47,7 +47,7 @@ Rails come in fixed lengths. Where two lengths meet, they're joined by a **fishp
 
 Those bolts loosen over time. Trains pass, the joint flexes, temperature swings the rail back and forth, and eventually a bolt backs off. A loose fishplate joint lets the two rail ends move independently: the gap opens, the alignment goes, and the joint starts hammering itself apart under every wheel that crosses it.
 
-This isn't a minor maintenance detail. The U.S. Federal Railroad Administration tracks "rail defects at bolted joint" and "joint bar defects" as their own distinct derailment-cause categories, separate from general track geometry problems, and in the most detailed peer-reviewed analysis of U.S. Class I mainline derailment causes (Wang et al., 2020, *ASCE Journal of Transportation Engineering*, using 2006–2015 FRA accident data), broken rails and welds, the same family of joint and rail-continuity failures, were the single most frequent cause of mainline freight derailments over the entire ten-year study period. Joint problems are also slow to develop: a bolt doesn't back off overnight, which means there is a real window, often weeks or months long, where the fault exists and could be caught before it causes a derailment.
+Joint failures are a recognized safety issue. The U.S. Federal Railroad Administration tracks "rail defects at bolted joint" and "joint bar defects" as their own distinct derailment-cause categories, separate from general track geometry problems, and in the most detailed peer-reviewed analysis of U.S. Class I mainline derailment causes (Wang et al., 2020, *ASCE Journal of Transportation Engineering*, using 2006–2015 FRA accident data), broken rails and welds, the same family of joint and rail-continuity failures, were the single most frequent cause of mainline freight derailments over the entire ten-year study period. Joint problems are also slow to develop: a bolt doesn't back off overnight, which means there is a real window, often weeks or months long, where the fault exists and could be caught before it causes a derailment.
 
 Right now, that window is mostly wasted. Joints are checked by eye or by hammer-tap: someone walks the section and inspects it by hand, or a dedicated track-recording vehicle runs the line every so often. Both work, but both are expensive per kilometer of track, and neither watches a joint continuously, a given joint gets looked at every few weeks at best.
 
@@ -92,7 +92,7 @@ The joint sits on a plywood base, with a motor-and-cart mechanism ([`hardware/sc
 
 ### 2. The physics first: why the original plan didn't work
 
-Before writing any detection code, the natural question was: what frequency does this rail section actually resonate at, and can the sensor even see it? Getting this wrong first saved a lot of wasted effort later, so it's worth walking through.
+Before writing any detection code, I asked what frequency this rail section resonates at and whether the sensor can see it. Checking this first saved a lot of wasted effort.
 
 The rail's cross-section is asymmetric (narrower welded top flange, wider base), so the standard symmetric I-beam formula doesn't apply because the neutral axis (the line the section bends around) isn't at mid-height. Splitting the section into three rectangles and finding the area-weighted centroid puts it at **21.4 mm above the bottom**, about 7 mm lower than the section's geometric mid-height of 28.4 mm. From there, the second moment of area (using the parallel-axis theorem, since each rectangle sits a different distance from the true centroid) comes out to **I = 166,448 mm⁴**. The full worked calculation, piece by piece, is in [`analysis/natural_frequency.py`](analysis/natural_frequency.py) (script) and [`docs/06-theory.md`](docs/06-theory.md) (write-up).
 
@@ -108,7 +108,7 @@ For mild steel (E = 200 GPa, ρ = 7,850 kg/m³), across the spans and end condit
 
 That range mattered because the MPU's accelerometer samples at **1,000 Hz maximum**. By the Nyquist limit, that means it can only resolve frequencies up to about 500 Hz, and realistically less. Almost every case in that frequency table, everything except the very lowest-span, most flexible mounting, sits above what the sensor can actually see. Pointing an FFT at the rail's own ringing frequency would have meant either seeing nothing real, or worse, seeing *aliasing*: a plausible-looking low frequency that doesn't correspond to anything physically real.
 
-**This is the finding that changed the whole approach.** Rather than trying to detect a loose bolt from a shift in the *rail's own* resonant frequency, the target became the **joint** itself: the fishplate, bolts, and base moving together as a much heavier, much lower-frequency system. A loose bolt doesn't change the stiffness of the steel rail; it changes how the two rail ends move against each other, and that's a low-frequency signal well within what a 1 kHz accelerometer can resolve. Every FFT and classification step below is built on that redirected target, not the original one.
+**This finding changed the approach.** Rather than trying to detect a loose bolt from a shift in the *rail's own* resonant frequency, the target became the **joint** itself: the fishplate, bolts, and base moving together as a much heavier, much lower-frequency system. A loose bolt doesn't change the stiffness of the steel rail; it changes how the two rail ends move against each other, and that's a low-frequency signal well within what a 1 kHz accelerometer can resolve. Every FFT and classification step below is built on that redirected target, not the original one.
 
 ### 3. The code, step by step
 
@@ -120,7 +120,7 @@ The firmware and analysis tools were built incrementally, each one solving the s
 
 **Step 3: get that stream onto a computer.** [`analysis/daq.py`](analysis/daq.py) is the PC-side logger: it opens the serial port at 115200 baud, reads the stream, and writes every row to a timestamped CSV, auto-detecting whether one or two sensors are streaming from the column count. It also averages the first 100 samples as a per-axis zero point and subtracts it from everything after, so the raw counts in the CSV are already roughly centered around zero instead of sitting on top of whatever gravity offset the sensor happens to be mounted at.
 
-**Step 4: turn raw numbers into frequency content.** [`analysis/fft_analysis.py`](analysis/fft_analysis.py) loads a capture, automatically trims it to just the vibrating segment (so a quiet lead-in before the motor starts doesn't water down the result), and runs a windowed FFT on the combined X/Y/Z magnitude signal. It reports the dominant frequency, the overall vibration RMS, and, critically for the next step, the energy split across a set of frequency bands.
+**Step 4: turn raw numbers into frequency content.** [`analysis/fft_analysis.py`](analysis/fft_analysis.py) loads a capture, automatically trims it to just the vibrating segment (so a quiet lead-in before the motor starts doesn't water down the result), and runs a windowed FFT on the combined X/Y/Z magnitude signal. It reports the dominant frequency, the overall vibration RMS, and the energy split across a set of frequency bands, which the next step uses.
 
 **Step 5: find the number that actually separates tight from loose.** This is the core analytical result of the project, detailed fully in section 4 below and in [`analysis/README.md`](analysis/README.md). [`analysis/classify_tightness.py`](analysis/classify_tightness.py) takes the band-energy numbers from step 4 and applies a single tuned threshold to call a reading TIGHT or LOOSE, plus an experimental finer-grained bolt-count estimate.
 
