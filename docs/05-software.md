@@ -17,7 +17,7 @@ a reliable, automatic tight/loose decision is the work still ahead.
 
 ## MPU bring-up sketch
 
-[`code/MPU_Test/MPU_Test.ino`](../code/MPU_Test/MPU_Test.ino) — the original
+[`code/MPU_Test/MPU_Test.ino`](../code/MPU_Test/MPU_Test.ino): the original
 bring-up sketch. Reads the accelerometer twice a second over the original GPIO 6/7
 wiring and prints it. Useless for vibration analysis, but it's the right first
 thing to run when checking whether a sensor is alive at all. Kept for that.
@@ -26,8 +26,7 @@ The 1000 Hz capture firmware that streams timestamped samples to the serial port
 
 ## SD card test
 
-[`code/SD_Card_Test/SDCardReaderTest.ino`](../code/SD_Card_Test/SDCardReaderTest.ino)
-— confirms the microSD module reads and writes before relying on it for logging.
+[`code/SD_Card_Test/SDCardReaderTest.ino`](../code/SD_Card_Test/SDCardReaderTest.ino): confirms the microSD module reads and writes before relying on it for logging.
 
 ## Data capture (Python side)
 
@@ -37,12 +36,12 @@ ESP32's serial stream and saves it to a timestamped CSV, using the ESP32's own
 `micros()` timestamps as the timing reference and watching for stalled or
 off-rate sampling as it records. [`analysis/daq.py`](../analysis/daq.py) is an
 earlier, simpler version of the same idea, kept because the `analysis/` workflow
-still references it — see [`analysis/README.md`](../analysis/README.md) and
+still references it: see [`analysis/README.md`](../analysis/README.md) and
 [`code/README.md`](../code/README.md) for how the two differ.
 
 ## Analysis
 
-[`analysis/natural_frequency.py`](../analysis/natural_frequency.py) — section
+[`analysis/natural_frequency.py`](../analysis/natural_frequency.py): section
 properties and beam frequency from measured dimensions. Working explained in
 [06-theory.md](06-theory.md).
 
@@ -63,7 +62,7 @@ baseline files (see [PROBLEMS.md](PROBLEMS.md) and the logbook)
 1. **Confirm the tight-vs-loose gap holds up.** The first clamped-board dataset
 shows a clean, consistent drop in vibration as more bolts go in, with badly loose
 (0–1 bolts) clearly separated from reasonably secure (3–4 bolts). The gap between
-3 and 4 bolts is not yet reliably separated — it's smaller than the normal
+3 and 4 bolts is not yet reliably separated; it's smaller than the normal
 run-to-run noise. More repeats are needed before trusting that split.
 
 2. **Pick a threshold** that separates loose from tight, once the data supports one
@@ -78,11 +77,11 @@ count how many it gets right.
 
 ### Then Phase 2
 
-Load cell and HX711 — get a raw reading, calibrate, log force alongside
+Load cell and HX711: get a raw reading, calibrate, log force alongside
 vibration, run both together.
 
 Phases 3 (a trained ML model) and 4 (GPS) are out of scope for now. No machine
-learning has been trained on this data yet — the current work is still about
+learning has been trained on this data yet: the current work is still about
 whether simple vibration statistics (like RMS) can separate the bolt states at
 all.
 
