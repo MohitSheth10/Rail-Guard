@@ -1,4 +1,4 @@
-—[← Back to main README](../README.md)
+[← Back to main README](../README.md)
 
 # Problems
 
@@ -10,7 +10,7 @@ the parts that worked.
 
 ## Nobody sells the rail I needed
 
-The first real wall. I needed a piece of track with a proper fishplate joint —
+The first real wall. I needed a piece of track with a proper fishplate joint:
 two rail ends, a plate across them, bolts through the web. Model railway track
 doesn't have that. It's moulded plastic with the rail shape suggested rather than
 built. Structural steel suppliers sell I-beams, but not at 2-inch scale, and not
@@ -35,7 +35,7 @@ I didn't think about this at all while designing it. It only mattered later, whe
 I tried to calculate the natural frequency and found that every textbook formula
 for an I-beam assumes the top and bottom flanges are the same.
 
-They aren't. So the neutral axis — the line the beam bends around — isn't at
+They aren't. So the neutral axis (the line the beam bends around) isn't at
 mid-height. It sits 21.4 mm up from the bottom instead of 28.4 mm. Before I could
 calculate anything I had to find the centroid, then apply the parallel axis
 theorem to each part separately.
@@ -76,7 +76,7 @@ The plan was: work out the rail's natural frequency, then look for that frequenc
 in the accelerometer data and watch it shift when a bolt loosens.
 
 I did the calculation. Depending on how the rail is supported, the fundamental
-comes out somewhere between **470 Hz and 17 kHz** — 470 Hz across the full 24-inch
+comes out somewhere between **470 Hz and 17 kHz**: 470 Hz across the full 24-inch
 track, about 1.9 kHz for a single 12-inch piece, and roughly 17 kHz across the
 4-inch gap between sleepers.
 
@@ -93,7 +93,7 @@ hadn't checked, I would have built the detection logic on a number that was an
 artifact, and it would have looked like it was working.
 
 **What I changed.** The rail's own ringing isn't the target any more. A loose bolt
-doesn't change the stiffness of the steel — the steel is the same either way. What
+doesn't change the stiffness of the steel: the steel is the same either way. What
 changes is the joint: the two rail ends start moving against each other, and the
 fishplate assembly on a plywood base is a much heavier, floppier system than the
 rail alone. That moves in the tens-to-low-hundreds of Hz, which is comfortably
@@ -109,7 +109,7 @@ turned out to be the more useful answer.
 While bringing up the high-rate sketch, the `WHO_AM_I` register came back as
 `0x70`. An MPU-6050 returns `0x68`.
 
-`0x70` is an **MPU-6500** — a newer chip, sold on GY-521 boards under the
+`0x70` is an **MPU-6500**, a newer chip, sold on GY-521 boards under the
 MPU-6050 name. Register-compatible for the basics, which is why every earlier test
 passed and I never noticed.
 
@@ -138,8 +138,8 @@ Getting from 2 Hz to 1000 Hz meant fixing four separate things:
    bytes every millisecond. Set to 400 kHz.
 2. **The sensor's own registers.** Enable the DLPF so the internal base rate is
    1 kHz, then `SMPLRT_DIV = 0` to divide by one.
-3. **No `delay()` anywhere.** The loop now works to absolute deadlines — sample `i`
-   is due at `t0 + i × 1000 µs` — so timing errors don't pile up over the burst.
+3. **No `delay()` anywhere.** The loop now works to absolute deadlines: sample `i`
+   is due at `t0 + i × 1000 µs`, so timing errors don't pile up over the burst.
 4. **No printing during capture.** This one is a trap. Serial at 115200 baud can't
    keep up with 1 kHz, so a `Serial.print` inside the loop silently stretches the
    intervals. The data still looks fine. The FFT is wrong. The sketch now buffers
@@ -165,7 +165,7 @@ combination and fails the build with a message telling you which setting to chan
 ## Still open
 
 - Flange and web thickness never measured
-- HX711 soldered but never tested — no load cell connected yet
+- HX711 soldered but never tested: no load cell connected yet
 - Motor driver never tested
 - No idea yet whether the tight-vs-loose difference will actually be big enough to
   threshold cleanly. That's the next experiment, and it's the one the whole project
