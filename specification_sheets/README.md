@@ -14,7 +14,7 @@ See [`../docs/04-electronics.md`](../docs/04-electronics.md) for the details.
 
 ## Datasheets in this folder
 
-- [`ESP32-S3-Zero-Spec 1.pdf`](ESP32-S3-Zero-Spec%201.pdf) — main controller
-- [`mpu-6050 gy-521 Spec Sheet.pdf`](mpu-6050%20gy-521%20Spec%20Sheet.pdf) — accelerometer board (see the note above)
-- [`L298N Motor Driver Spec sheet.pdf`](L298N%20Motor%20Driver%20Spec%20sheet.pdf) — motor driver
-- [`XY3606 specification sheet.pdf`](XY3606%20specification%20sheet.pdf) — power module
+- [`ESP32-S3-Zero-Spec 1.pdf`](ESP32-S3-Zero-Spec%201.pdf): main controller
+- [`mpu-6050 gy-521 Spec Sheet.pdf`](mpu-6050%20gy-521%20Spec%20Sheet.pdf): accelerometer board (see the note above)
+- [`L298N Motor Driver Spec sheet.pdf`](L298N%20Motor%20Driver%20Spec%20sheet.pdf): motor driver
+- [`XY3606 specification sheet.pdf`](XY3606%20specification%20sheet.pdf): power module
