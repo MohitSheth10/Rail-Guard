@@ -26,12 +26,12 @@ By eye, mostly. Someone walks the section and looks at the joints, or a
 track-recording vehicle measures rail geometry and picks up the consequences of a
 bad joint rather than the joint itself.
 
-Both work. Both are expensive per kilometre, and both mean a given joint gets
+Both work. Both are expensive per kilometer, and both mean a given joint gets
 looked at every few weeks at best.
 
 ## The idea
 
-Put an accelerometer on something that's already travelling the line and let it
+Put an accelerometer on something that's already traveling the line and let it
 listen.
 
 A wheel crossing a tight joint and a wheel crossing a loose joint don't sound the
