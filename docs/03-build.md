@@ -12,7 +12,7 @@ I needed track with a real fishplate joint: two rail ends butted together, a ste
 plate bolted across both. That's the thing the whole project is about, so it had to
 be an actual bolted joint, not a representation of one.
 
-Model railway track is moulded plastic and doesn't have one. Steel suppliers sell
+Model railway track is molded plastic and doesn't have one. Steel suppliers sell
 I-beams but nothing at 2-inch scale with a rail profile. I looked for a while
 before accepting I'd have to make it.
 
