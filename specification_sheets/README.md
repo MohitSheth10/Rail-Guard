@@ -6,7 +6,7 @@ These are kept here so the hardware choices can be checked against the actual co
 
 One useful example is the accelerometer board.
 
-The board was labelled/sold as an MPU-6050/GY-521, but the actual chip identification returned `0x70`, which indicates an MPU-6500 rather than an MPU-6050.
+The board was labeled/sold as an MPU-6050/GY-521, but the actual chip identification returned `0x70`, which indicates an MPU-6500 rather than an MPU-6050.
 
 The hardware documentation records this because I checked the chip itself instead of assuming the label was correct.
 
