@@ -12,7 +12,7 @@ the parts that worked.
 
 The first real wall. I needed a piece of track with a proper fishplate joint:
 two rail ends, a plate across them, bolts through the web. Model railway track
-doesn't have that. It's moulded plastic with the rail shape suggested rather than
+doesn't have that. It's molded plastic with the rail shape suggested rather than
 built. Structural steel suppliers sell I-beams, but not at 2-inch scale, and not
 with a rail profile.
 
@@ -120,7 +120,7 @@ register on a 6500 does nothing to the accelerometer, so I'd have been running a
 whatever bandwidth it defaulted to and wouldn't have known.
 
 The sketch now writes both registers and identifies the chip at startup. Slightly
-in my favour, too: the 6500's widest accelerometer bandwidth is 460 Hz against the
+in my favor, too: the 6500's widest accelerometer bandwidth is 460 Hz against the
 6050's 260 Hz.
 
 Lesson: read `WHO_AM_I` before trusting the label on the board.
