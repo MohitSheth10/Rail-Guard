@@ -11,7 +11,7 @@ Dimensions and drawings for the track model.
 | | |
 |---|---|
 | Total track length | 24 in (610 mm), two 12 in pieces |
-| Gauge (rail centre to centre) | 4.25 in (108 mm) |
+| Gauge (rail center to center) | 4.25 in (108 mm) |
 | Sleeper spacing | ~4 in (102 mm) |
 | Fishplate length | 4 in (102 mm) |
 | Bolts per joint | 4 |
@@ -50,12 +50,12 @@ Bar stock, 4 in long, ~1.8 in tall so it sits inside the web height without
 fouling the flanges. Four bolt holes. Deliberately thin: the joint has to be able
 to flex, because that flex is the signal.
 
-Bolt positions are offset either side of the joint centre, with a gap left in the
+Bolt positions are offset either side of the joint center, with a gap left in the
 middle for the MPU mount.
 
 ## Sensor mounting
 
-Reserved a 40 mm gap at the centre of the joint for the accelerometer. Exact
+Reserved a 40 mm gap at the center of the joint for the accelerometer. Exact
 position isn't fixed yet: a few spots need trying to see which gives the clearest
 difference between tight and loose. Once chosen it gets marked, because it has to
 go back the same way every run or the data isn't comparable.
