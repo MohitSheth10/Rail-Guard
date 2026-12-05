@@ -40,7 +40,7 @@ section's balance point.
 Split the section into three rectangles, multiply each area by its own height above
 the bottom, add up, divide by total area.
 
-| Piece | Area (mm²) | Height of centre (mm) | A × y |
+| Piece | Area (mm²) | Height of center (mm) | A × y |
 |---|---|---|---|
 | Bottom flange | 152.4 | 1.5 | 229 |
 | Web | 127.0 | 28.4 | 3,607 |
@@ -126,7 +126,7 @@ Full account in [PROBLEMS.md](PROBLEMS.md).
 ## To verify
 
 - Measure the real flange and web thickness and re-run the script
-- Tap test with a phone spectrum analyser: a phone mic reaches ~20 kHz, so unlike
+- Tap test with a phone spectrum analyzer: a phone mic reaches ~20 kHz, so unlike
   the MPU it can hear the ring. Resting on foam is free-free, so expect roughly
   4.3 kHz for a single rail
 - Compare measured against calculated and write down the gap
