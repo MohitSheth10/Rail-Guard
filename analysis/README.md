@@ -1,6 +1,6 @@
 # Analysis
 
-This is where I turn the ESP32's stream of numbers into data I can actually use.
+This is where I turn the ESP32's stream of numbers into data I can use.
 
 The folder currently contains two main scripts:
 
@@ -41,7 +41,7 @@ Set the board's COM port at the top of the file before running it.
 
 The first proper capture showed a quiet signal while the setup was stationary and a clear increase in vibration when the motor started. That confirmed that the basic chain (sensor → ESP32 → computer → CSV) was actually working. It did not prove that the system could distinguish a tight joint from a loose one. That is what the controlled dataset is for.
 
-This `daq.py` is the simpler, earlier version of the logger. The one actually used to collect the datasets in `code/Accurate Readings/` is [`code/daq.py`](../code/daq.py), which added stall detection and rate checking against the ESP32's own timing. See [`code/README.md`](../code/README.md) for how the two differ.
+This `daq.py` is the simpler, earlier version of the logger. The one used to collect the datasets in `code/Accurate Readings/` is [`code/daq.py`](../code/daq.py), which added stall detection and rate checking against the ESP32's own timing. See [`code/README.md`](../code/README.md) for how the two differ.
 
 ## `natural_frequency.py`
 
