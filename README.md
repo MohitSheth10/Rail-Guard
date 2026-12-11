@@ -4,9 +4,9 @@
 
 More by Mohit: [AURA Humanoid](https://github.com/MohitSheth10/Humanoid-Bot) · [Soul Sync](https://github.com/MohitSheth10/Soul-Sync) · Quorum (code not yet released) · [All projects](https://github.com/MohitSheth10?tab=repositories)
 
-A bench-scale prototype that puts an accelerometer on a bolted rail joint, shakes the joint with a motor standing in for a passing train, and decides, automatically, from the vibration signal alone, whether the joint is securely bolted or not.
+A bench-scale prototype that puts an accelerometer on a bolted rail joint, shakes the joint with a motor standing in for a passing train, and decides, automatically, from the vibration signal, whether the joint is securely bolted or not.
 
-**Summary:** Solo project. I designed and built the rig, recorded how a bench-scale rail joint vibrates with 0 to 4 bolts tight, and wrote software that calls the joint TIGHT or LOOSE live from the vibration alone. The test data supported the hypothesis, which suggests a possible real-world use.
+**Summary:** An individual project. I designed and built the rig, recorded how a bench-scale rail joint vibrates with 0 to 4 bolts tight, and wrote software that calls the joint TIGHT or LOOSE live from the vibration data. The test data supported the hypothesis, which suggests a possible real-world use.
 
 ---
 
@@ -53,7 +53,7 @@ Right now, that window is mostly wasted. Joints are checked by eye or by hammer-
 
 **What loosening actually looks like**: the short video below shows the joint on this rig running under motor-driven vibration with the fishplate bolts progressively backed off. Watch how the joint's own movement changes as the bolts loosen: [`media/videos/bolt-loosening-vibration-demo.mp4`](media/videos/bolt-loosening-vibration-demo.mp4).
 
-**The idea this project tests:** mount a cheap accelerometer directly on the joint, and find out whether a tight joint and a loose joint vibrate differently enough, under repeatable, motor-driven vibration standing in for a passing train, to be told apart automatically, in real time, by a microcontroller alone.
+**The idea this project tests:** mount a cheap accelerometer directly on the joint, and find out whether a tight joint and a loose joint vibrate differently enough, under repeatable, motor-driven vibration standing in for a passing train, to be told apart automatically, in real time, by a microcontroller.
 
 ---
 
@@ -69,7 +69,7 @@ Right now, that window is mostly wasted. Joints are checked by eye or by hammer-
 
 Build a working bench-scale system that:
 
-1. Physically reproduces a real bolted fishplate joint under controlled, repeatable vibration (a motor-driven mechanism standing in for a passing train), rather than relying on simulation alone.
+1. Physically reproduces a real bolted fishplate joint under controlled, repeatable vibration (a motor-driven mechanism standing in for a passing train), rather than relying only on simulation.
 2. Samples the joint's vibration fast enough, and cleanly enough, to resolve the frequency content that actually matters, not just "how hard is it shaking."
 3. Finds a single, well-separated numerical threshold that calls a joint TIGHT or LOOSE from that vibration data, validated against a real, controlled dataset covering every bolt count from 0 to 4, plus a no-fishplate and a stationary baseline.
 4. Runs that same classification live, on the actual serial stream from the sensor, with a real-time TIGHT/LOOSE readout, not just after the fact on a saved recording.
@@ -167,7 +167,7 @@ Fine-grained bolt counting (telling 3 tight apart from 4 tight, specifically) is
 
 ## Results and Conclusion
 
-The hypothesis holds: the ratio of vibration energy between the 30–60 Hz and 60–100 Hz bands reliably separates securely tightened rail-joint bolts from joints that aren't secure, and the working threshold of 0.35 has correctly classified every reading collected to date, whether run offline on saved captures or live on the sensor's real-time stream ([`analysis/liveclassifytightness.py`](analysis/liveclassifytightness.py)). That meets the project's engineering goal: a single instrumented joint, detecting loose fishplate bolts automatically, from vibration alone, live and on demand.
+The hypothesis holds: the ratio of vibration energy between the 30–60 Hz and 60–100 Hz bands reliably separates securely tightened rail-joint bolts from joints that aren't secure, and the working threshold of 0.35 has correctly classified every reading collected to date, whether run offline on saved captures or live on the sensor's real-time stream ([`analysis/liveclassifytightness.py`](analysis/liveclassifytightness.py)). That meets the project's engineering goal: a single instrumented joint, detecting loose fishplate bolts automatically, from vibration data, live and on demand.
 
 **One open boundary:** telling 3 tight bolts apart from 4 tight bolts specifically is less reliable than the binary TIGHT/LOOSE call itself; the observed ratio ranges for the two states almost overlap, so the classifier reports them together as a combined "3–4 bolts tight" bucket rather than guessing which one it is. That's a limit of the sample size (3 repeats per state), not of the method, and it doesn't affect the core secure-vs-not-secure result above.
 
