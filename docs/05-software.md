@@ -30,7 +30,7 @@ The 1000 Hz capture firmware that streams timestamped samples to the serial port
 
 ## Data capture (Python side)
 
-[`code/daq.py`](../code/daq.py) is the script actually used to record the datasets
+[`code/daq.py`](../code/daq.py) is the script used to record the datasets
 in `code/Accurate Readings/`. It reads the
 ESP32's serial stream and saves it to a timestamped CSV, using the ESP32's own
 `micros()` timestamps as the timing reference and watching for stalled or
