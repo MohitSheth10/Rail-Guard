@@ -80,7 +80,7 @@ comes out somewhere between **470 Hz and 17 kHz**: 470 Hz across the full 24-inc
 track, about 1.9 kHz for a single 12-inch piece, and roughly 17 kHz across the
 4-inch gap between sleepers.
 
-Then I checked what the MPU-6050 can actually do. Its accelerometer updates at
+Then I checked what the MPU-6050 can do. Its accelerometer updates at
 **1000 Hz maximum**. That's a hardware limit, not a setting. Nyquist says the
 highest frequency you can trust is half the sample rate, so 500 Hz, and in practice
 less.
@@ -96,7 +96,7 @@ artifact, and it would have looked like it was working.
 doesn't change the stiffness of the steel: the steel is the same either way. What
 changes is the joint: the two rail ends start moving against each other, and the
 fishplate assembly on a plywood base is a much heavier, floppier system than the
-rail alone. That moves in the tens-to-low-hundreds of Hz, which is comfortably
+rail by itself. That moves in the tens-to-low-hundreds of Hz, which is comfortably
 inside what the MPU can see.
 
 So the calculation didn't get thrown away. It told me where *not* to look, which
@@ -167,6 +167,6 @@ combination and fails the build with a message telling you which setting to chan
 - Flange and web thickness never measured
 - HX711 soldered but never tested: no load cell connected yet
 - Motor driver never tested
-- No idea yet whether the tight-vs-loose difference will actually be big enough to
+- No idea yet whether the tight-vs-loose difference will be big enough to
   threshold cleanly. That's the next experiment, and it's the one the whole project
   rests on.
