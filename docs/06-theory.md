@@ -71,8 +71,8 @@ I = 166,448 mm⁴  =  1.6645 × 10⁻⁷ m⁴
 ```
 
 Note the top flange row. Its own stiffness is 47: it's a thin strip,
-almost nothing. But it sits 34 mm from the balance line, and that distance alone
-contributes 72,488. It's the biggest single contributor to the beam's stiffness,
+almost nothing. But it sits 34 mm from the balance line, and that distance
+contributes 72,488 by itself. It's the biggest single contributor to the beam's stiffness,
 and nearly all of that comes from where it is rather than what it is.
 
 That's the entire reason rails and I-beams are shaped the way they are.
@@ -119,7 +119,7 @@ have handed me a plausible-looking low frequency that meant nothing.
 So detection targets the **joint** instead: the fishplate, bolts and base moving
 together, which is a heavier and much lower-frequency system. A loose bolt doesn't
 change the stiffness of the steel. It changes how the two rail ends move against
-each other, and that's the low-frequency signal the MPU can actually see.
+each other, and that's the low-frequency signal the MPU can see.
 
 Full account in [PROBLEMS.md](PROBLEMS.md).
 
