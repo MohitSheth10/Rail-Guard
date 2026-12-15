@@ -22,6 +22,8 @@ A bench-scale prototype that puts an accelerometer on a bolted rail joint, shake
 | [`media/`](media/) | Photos and videos of the build and the tests |
 | [`specification_sheets/`](specification_sheets/) | Datasheets for the main components |
 
+To run the analysis scripts, install the Python libraries with `pip install -r requirements.txt`.
+
 ## Results at a glance
 
 - A threshold of **0.35** on the 30-60 Hz / 60-100 Hz energy ratio classified **all 18** controlled recordings correctly (6 tight, 12 loose).
