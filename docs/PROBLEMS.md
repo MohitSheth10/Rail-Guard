@@ -76,7 +76,7 @@ The plan was: work out the rail's natural frequency, then look for that frequenc
 in the accelerometer data and watch it shift when a bolt loosens.
 
 I did the calculation. Depending on how the rail is supported, the fundamental
-comes out somewhere between 470 Hz and 17 kHz: 470 Hz across the full 24-inch
+comes out somewhere between 168 Hz and 38 kHz. For the simply supported case, which is the most realistic, it is 470 Hz across the full 24-inch
 track, about 1.9 kHz for a single 12-inch piece, and roughly 17 kHz across the
 4-inch gap between sleepers.
 
