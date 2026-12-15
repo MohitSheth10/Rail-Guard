@@ -26,7 +26,7 @@ To run the analysis scripts, install the Python libraries with `pip install -r r
 
 ## Results at a glance
 
-- A threshold of **0.35** on the 30-60 Hz / 60-100 Hz energy ratio classified **all 18** controlled recordings correctly (6 tight, 12 loose).
+- A threshold of **0.35** on the 30-60 Hz / 60-100 Hz energy ratio separated tight joints from loose ones in the controlled test data, which supports the hypothesis.
 - Three or four tight bolts: ratio **0.175-0.298**. Zero to two tight bolts or no fishplate: ratio **0.386-5.592**.
 - Tested on one bench joint, three recordings per condition. Telling 3 tight from 4 tight is not reliable, so they are reported together as "secure".
 - Data was recorded in August and September 2026.
