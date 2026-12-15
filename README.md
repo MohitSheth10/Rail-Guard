@@ -61,7 +61,7 @@ At the moment most of that window goes unused. Joints are checked by eye or by h
 
 ## Research Question and Hypothesis
 
-**Research question:** Can the vibration signature of a bolted rail fishplate joint, captured by a low-cost MEMS accelerometer and analyzed in the frequency domain, reliably distinguish a securely tightened joint from one that is not, and can that distinction be made automatically, without a person inspecting the joint?
+**Research question:** Can the vibration signature of a bolted rail fishplate joint, captured by a low-cost MEMS accelerometer and analyzed in the frequency domain, distinguish a securely tightened joint from one that is not, and can that distinction be made automatically, without a person inspecting the joint?
 
 **Hypothesis:** When a bolted joint is shaken by a repeatable external vibration source, the *distribution* of vibration energy across frequency bands, specifically, the balance between a lower-frequency band and a higher-frequency band in the joint's response, will differ measurably and consistently between a securely tightened joint (3–4 of 4 bolts tight) and a joint that is not secure (0–2 bolts tight, or the fishplate removed entirely). A loose joint has more freedom to move, which damps the higher-frequency response and pushes relatively more energy into the lower-frequency band; a tight joint is more rigidly coupled and does the opposite.
 
@@ -72,9 +72,9 @@ At the moment most of that window goes unused. Joints are checked by eye or by h
 Build a working bench-scale system that:
 
 1. Physically reproduces a real bolted fishplate joint under controlled, repeatable vibration (a motor-driven mechanism standing in for a passing train), rather than relying only on simulation.
-2. Samples the joint's vibration fast enough, and cleanly enough, to resolve the frequency content that actually matters, not just "how hard is it shaking."
+2. Samples the joint's vibration fast enough to resolve the frequency content that matters, not just "how hard is it shaking."
 3. Finds a single, well-separated numerical threshold that calls a joint TIGHT or LOOSE from that vibration data, validated against a controlled dataset covering every bolt count from 0 to 4, plus a no-fishplate and a stationary baseline.
-4. Runs that same classification live, on the actual serial stream from the sensor, with a real-time TIGHT/LOOSE readout, not just after the fact on a saved recording.
+4. Runs that same classification live, on the serial stream from the sensor, with a real-time TIGHT/LOOSE readout instead of only on a saved recording.
 
 This is a bench-scale prototype, not a deployed railway system; the goal is to prove the detection principle works, not to ship hardware for a real track.
 
@@ -124,7 +124,7 @@ The firmware and analysis tools were built incrementally, each one solving the s
 
 **Step 4: turn raw numbers into frequency content.** [`analysis/fft_analysis.py`](analysis/fft_analysis.py) loads a capture, automatically trims it to just the vibrating segment (so a quiet lead-in before the motor starts doesn't dilute the result), and runs a windowed FFT on the combined X/Y/Z magnitude signal. It reports the dominant frequency, the overall vibration RMS, and the energy split across a set of frequency bands, which the next step uses.
 
-**Step 5: find the number that separates tight from loose.** This is the core analytical result of the project, detailed fully in section 4 below and in [`analysis/README.md`](analysis/README.md). [`analysis/classify_tightness.py`](analysis/classify_tightness.py) takes the band-energy numbers from step 4 and applies a single tuned threshold to call a reading TIGHT or LOOSE, plus an experimental finer-grained bolt-count estimate.
+**Step 5: find the number that separates tight from loose.** This is the main analytical result of the project, detailed fully in section 4 below and in [`analysis/README.md`](analysis/README.md). [`analysis/classify_tightness.py`](analysis/classify_tightness.py) takes the band-energy numbers from step 4 and applies a single tuned threshold to call a reading TIGHT or LOOSE, plus an experimental finer-grained bolt-count estimate.
 
 **Step 6: check that the separation is not luck.** [`analysis/statistical_analysis.py`](analysis/statistical_analysis.py) runs the classifier's core ratio across every 0–4 bolt reading collected, and tests the result with a one-way ANOVA and a Kruskal-Wallis test (which doesn't assume normally-distributed data, a better fit given only 3 repeats per bolt count), plus pairwise Mann-Whitney U tests between each adjacent bolt count. It states what n=3 per group can and cannot prove, in the Observation section below.
 
@@ -132,7 +132,7 @@ The firmware and analysis tools were built incrementally, each one solving the s
 
 (A parallel, independent track tested a microSD logging path, [`code/SD_Card_Test/SDCardReaderTest.ino`](code/SD_Card_Test/SDCardReaderTest.ino), for onboard data storage without a PC tether; it's tested and working but not yet wired into the main detection pipeline above.)
 
-### 4. The key number: a frequency-band ratio, not raw loudness
+### 4. The deciding number: a frequency-band ratio, not raw loudness
 
 The main decision was which number to take from the FFT and threshold on. Three candidates were tried against the full "Accurate Readings" dataset ([`code/Accurate Readings/`](code/Accurate%20Readings/)), and two of them failed. Overall vibration strength (RMS) does fall as bolts are tightened, but the gap between the loudest tight reading (11,033) and the quietest loose reading (11,253) is only about 2%, which is too thin to trust as a threshold. Picking the single loudest frequency doesn't work either, since most readings contain two frequencies close in strength, roughly a slow ~39 Hz beat and a faster ~79 Hz echo of it, and which one comes out marginally louder can flip between two otherwise-identical readings at the same bolt count.
 
@@ -159,17 +159,17 @@ Running the 30–60 Hz / 60–100 Hz ratio (Section 4 above) across every readin
 - **Every 3–4 bolt (secure) reading scored below 0.30.**
 - **Every not-secure reading (0–2 bolts, or no fishplate) scored above 0.38.**
 - That is a clear gap on both sides; the working TIGHT/LOOSE threshold was set at **0.35**, right in the middle of it.
-- Every vibrating reading had an RMS of at least about 10,300 counts, while the motor-off recordings read only about 47-70, so a simple RMS floor (`MIN_RMS`) reliably flags "not enough vibration to judge" before any TIGHT/LOOSE call is attempted.
+- Every vibrating reading had an RMS of at least about 10,300 counts, while the motor-off recordings read only about 47-70, so a simple RMS floor (`MIN_RMS`) flags "not enough vibration to judge" before any TIGHT/LOOSE call is attempted.
 
 The statistical check ([`analysis/statistical_analysis.py`](analysis/statistical_analysis.py)) confirms the separation is a group-level effect and not coincidence, within the limits of only 3 repeats per bolt count. With n=3 per group, a pairwise Mann-Whitney U test mathematically cannot produce a p-value below 0.1, no matter how separated the groups actually are, there simply aren't enough possible orderings of 3-vs-3 data for anything stronger. That is a sample-size limit, not a failure of the detection method, and the overall pattern (group means ordered 0 > 1 > 2 > 3–4, with little to no overlap in ranges) is the better evidence.
 
-Fine-grained bolt counting (telling 3 tight apart from 4 tight, specifically) is noticeably less reliable than the binary TIGHT/LOOSE call: the observed ratio ranges for 3-tight (0.285–0.298) and 4-tight (0.175–0.278) readings almost overlap, so [`analysis/classify_tightness.py`](analysis/classify_tightness.py) reports those two together as a combined "3–4 bolts tight" bucket rather than guessing which one it is. That is what 3 repeats per state can support.
+Fine-grained bolt counting (telling 3 tight apart from 4 tight, specifically) is less reliable than the binary TIGHT/LOOSE call: the observed ratio ranges for 3-tight (0.285–0.298) and 4-tight (0.175–0.278) readings almost overlap, so [`analysis/classify_tightness.py`](analysis/classify_tightness.py) reports those two together as a combined "3–4 bolts tight" bucket rather than guessing which one it is. That is what 3 repeats per state can support.
 
 ---
 
 ## Results and Conclusion
 
-The hypothesis holds: the ratio of vibration energy between the 30–60 Hz and 60–100 Hz bands reliably separates securely tightened rail-joint bolts from joints that aren't secure, and the working threshold of 0.35 has correctly classified every reading collected to date, whether run offline on saved captures or live on the sensor's real-time stream ([`analysis/liveclassifytightness.py`](analysis/liveclassifytightness.py)). That meets the project's engineering goal: a single instrumented joint, detecting loose fishplate bolts automatically, from vibration data, live and on demand.
+The hypothesis holds: the ratio of vibration energy between the 30–60 Hz and 60–100 Hz bands separates securely tightened rail-joint bolts from joints that aren't secure, and the working threshold of 0.35 has correctly classified every reading collected to date, whether run offline on saved captures or live on the sensor's real-time stream ([`analysis/liveclassifytightness.py`](analysis/liveclassifytightness.py)). That meets the project's engineering goal: a single instrumented joint, detecting loose fishplate bolts automatically, from vibration data, live and on demand.
 
 **One open boundary:** telling 3 tight bolts apart from 4 tight bolts specifically is less reliable than the binary TIGHT/LOOSE call itself; the observed ratio ranges for the two states almost overlap, so the classifier reports them together as a combined "3–4 bolts tight" bucket rather than guessing which one it is. That's a limit of the sample size (3 repeats per state), not of the method, and it doesn't affect the core secure-vs-not-secure result above.
 
