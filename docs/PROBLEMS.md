@@ -18,7 +18,7 @@ with a rail profile.
 
 I spent a while looking for something to buy before accepting there wasn't one.
 
-**What I did.** Went to a local steel shop, bought 2-inch T-sections, and had them
+What I did: Went to a local steel shop, bought 2-inch T-sections, and had them
 weld a flat plate along the top of each to make the rail head. A T-section gives
 you the base and the web. The welded plate turns it into something rail-shaped.
 
@@ -76,12 +76,12 @@ The plan was: work out the rail's natural frequency, then look for that frequenc
 in the accelerometer data and watch it shift when a bolt loosens.
 
 I did the calculation. Depending on how the rail is supported, the fundamental
-comes out somewhere between **470 Hz and 17 kHz**: 470 Hz across the full 24-inch
+comes out somewhere between 470 Hz and 17 kHz: 470 Hz across the full 24-inch
 track, about 1.9 kHz for a single 12-inch piece, and roughly 17 kHz across the
 4-inch gap between sleepers.
 
 Then I checked what the MPU-6050 can do. Its accelerometer updates at
-**1000 Hz maximum**. That's a hardware limit, not a setting. Nyquist says the
+1000 Hz maximum. That's a hardware limit, not a setting. Nyquist says the
 highest frequency you can trust is half the sample rate, so 500 Hz, and in practice
 less.
 
@@ -92,7 +92,7 @@ shows up in an FFT as a completely convincing low frequency that isn't real. If 
 hadn't checked, I would have built the detection logic on a number that was an
 artifact, and it would have looked like it was working.
 
-**What I changed.** The rail's own ringing isn't the target any more. A loose bolt
+What I changed: The rail's own ringing isn't the target any more. A loose bolt
 doesn't change the stiffness of the steel: the steel is the same either way. What
 changes is the joint: the two rail ends start moving against each other, and the
 fishplate assembly on a plywood base is a much heavier, floppier system than the
@@ -109,12 +109,12 @@ turned out to be the more useful answer.
 While bringing up the high-rate sketch, the `WHO_AM_I` register came back as
 `0x70`. An MPU-6050 returns `0x68`.
 
-`0x70` is an **MPU-6500**, a newer chip, sold on GY-521 boards under the
+`0x70` is an MPU-6500, a newer chip, sold on GY-521 boards under the
 MPU-6050 name. Register-compatible for the basics, which is why every earlier test
 passed and I never noticed.
 
 It matters here because the two chips put the accelerometer's low-pass filter in
-**different registers**. On the 6050 it's in `CONFIG (0x1A)`. On the 6500 it's in
+different registers. On the 6050 it's in `CONFIG (0x1A)`. On the 6500 it's in
 `ACCEL_CONFIG2 (0x1D)`, and `CONFIG` only affects the gyro. Setting the 6050
 register on a 6500 does nothing to the accelerometer, so I'd have been running at
 whatever bandwidth it defaulted to and wouldn't have known.
@@ -134,13 +134,13 @@ Completely fine for checking the sensor is alive, completely useless for vibrati
 
 Getting from 2 Hz to 1000 Hz meant fixing four separate things:
 
-1. **I2C bus speed.** Arduino defaults to 100 kHz. Not enough headroom to move six
+1. I2C bus speed. Arduino defaults to 100 kHz. Not enough headroom to move six
    bytes every millisecond. Set to 400 kHz.
-2. **The sensor's own registers.** Enable the DLPF so the internal base rate is
+2. The sensor's own registers. Enable the DLPF so the internal base rate is
    1 kHz, then `SMPLRT_DIV = 0` to divide by one.
-3. **No `delay()` anywhere.** The loop now works to absolute deadlines: sample `i`
+3. No `delay()` anywhere. The loop now works to absolute deadlines: sample `i`
    is due at `t0 + i × 1000 µs`, so timing errors don't pile up over the burst.
-4. **No printing during capture.** This one is a trap. Serial at 115200 baud can't
+4. No printing during capture. This one is a trap. Serial at 115200 baud can't
    keep up with 1 kHz, so a `Serial.print` inside the loop silently stretches the
    intervals. The data still looks fine. The FFT is wrong. The sketch now buffers
    the whole 2-second burst in RAM and dumps it afterwards.
