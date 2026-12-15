@@ -45,7 +45,7 @@ New here? Read this page top to bottom, then open [`docs/`](docs/) for the deepe
 
 ## Problem statement
 
-Rails come in fixed lengths. Where two lengths meet, they're joined by a **fishplate**: a steel bar bolted across both rail ends, usually with four bolts, holding the joint in line so a wheel can cross it without dropping.
+Rails come in fixed lengths. Where two lengths meet, they're joined by a fishplate: a steel bar bolted across both rail ends, usually with four bolts, holding the joint in line so a wheel can cross it without dropping.
 
 Those bolts loosen over time. Trains pass, the joint flexes, temperature swings the rail back and forth, and eventually a bolt backs off. A loose fishplate joint lets the two rail ends move independently: the gap opens, the alignment goes, and the joint starts hammering itself apart under every wheel that crosses it.
 
@@ -152,13 +152,13 @@ Early readings, even after settling on the ratio approach, were inconsistent bet
 
 ## Observation
 
-With the board-drift bug fixed, a controlled dataset was collected: **0, 1, 2, 3, and 4 bolts tight, plus a no-fishplate condition and a stationary (motor-off) baseline, 3 repeats each.**
+With the board-drift bug fixed, a controlled dataset was collected: 0, 1, 2, 3 and 4 bolts tight, plus a no-fishplate condition and a stationary (motor-off) baseline, 3 repeats each.
 
 Running the 30–60 Hz / 60–100 Hz ratio (Section 4 above) across every reading in that dataset:
 
 - Every 3–4 bolt (secure) reading scored below 0.30.
-- **Every not-secure reading (0–2 bolts, or no fishplate) scored above 0.38.**
-- That is a clear gap on both sides; the working TIGHT/LOOSE threshold was set at **0.35**, right in the middle of it.
+- Every not-secure reading (0–2 bolts, or no fishplate) scored above 0.38.
+- That is a clear gap on both sides; the working TIGHT/LOOSE threshold was set at 0.35, right in the middle of it.
 - Every vibrating reading had an RMS of at least about 10,300 counts, while the motor-off recordings read only about 47-70, so a simple RMS floor (`MIN_RMS`) flags "not enough vibration to judge" before any TIGHT/LOOSE call is attempted.
 
 The statistical check ([`analysis/statistical_analysis.py`](analysis/statistical_analysis.py)) confirms the separation is a group-level effect and not coincidence, within the limits of only 3 repeats per bolt count. With n=3 per group, a pairwise Mann-Whitney U test cannot give a p-value below 0.1 however well separated the groups are, because 3-vs-3 data has too few possible orderings. That is a sample-size limit, not a failure of the detection method, and the overall pattern (group means ordered 0 > 1 > 2 > 3–4, with little to no overlap in ranges) is the better evidence.
