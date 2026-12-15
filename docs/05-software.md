@@ -59,20 +59,20 @@ baseline files (see [PROBLEMS.md](PROBLEMS.md) and the logbook)
 
 ### Main tasks, in order
 
-1. **Confirm the tight-vs-loose gap holds up.** The first clamped-board dataset
+1. Confirm the tight-vs-loose gap holds up. The first clamped-board dataset
 shows a consistent drop in vibration as more bolts go in, with badly loose
 (0–1 bolts) clearly separated from reasonably secure (3–4 bolts). The gap between
 3 and 4 bolts is not yet reliably separated; it's smaller than the normal
 run-to-run noise. More repeats are needed before trusting that split.
 
-2. **Pick a threshold** that separates loose from tight, once the data supports one
+2. Pick a threshold that separates loose from tight, once the data supports one
 with some confidence. No threshold has been chosen yet.
 
-3. **Auto-trigger.** Detect the cart or motor run starting from the vibration
+3. Auto-trigger. Detect the cart or motor run starting from the vibration
 spike and use that to start the analysis automatically, rather than triggering by
 hand.
 
-4. **LED indicator.** On for loose, off for tight. Run the test repeatedly and
+4. LED indicator. On for loose, off for tight. Run the test repeatedly and
 count how many it gets right.
 
 ### Then Phase 2
