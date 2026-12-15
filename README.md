@@ -4,9 +4,9 @@
 
 More by Mohit: [AURA Humanoid](https://github.com/MohitSheth10/Humanoid-Bot) · [Soul Sync](https://github.com/MohitSheth10/Soul-Sync) · Quorum (code not yet released) · [All projects](https://github.com/MohitSheth10?tab=repositories)
 
-A bench-scale prototype that puts an accelerometer on a bolted rail joint, shakes the joint with a motor standing in for a passing train, and decides, automatically, from the vibration signal, whether the joint is securely bolted or not.
+A bench-scale prototype. An accelerometer sits on a bolted rail joint, a motor shakes the joint the way a passing train would, and software decides from the vibration whether the joint is tight or loose.
 
-**Summary:** An individual project. I designed and built the rig, recorded how a bench-scale rail joint vibrates with 0 to 4 bolts tight, and wrote software that calls the joint TIGHT or LOOSE live from the vibration data. The test data supported the hypothesis, which suggests a possible real-world use.
+Summary: An individual project. I designed and built the rig, recorded how a bench-scale rail joint vibrates with 0 to 4 bolts tight, and wrote software that calls the joint TIGHT or LOOSE live from the vibration data. The test data supported the hypothesis, which suggests a possible real-world use.
 
 ---
 
@@ -43,40 +43,40 @@ New here? Read this page top to bottom, then open [`docs/`](docs/) for the deepe
 
 ---
 
-## Problem Statement
+## Problem statement
 
 Rails come in fixed lengths. Where two lengths meet, they're joined by a **fishplate**: a steel bar bolted across both rail ends, usually with four bolts, holding the joint in line so a wheel can cross it without dropping.
 
 Those bolts loosen over time. Trains pass, the joint flexes, temperature swings the rail back and forth, and eventually a bolt backs off. A loose fishplate joint lets the two rail ends move independently: the gap opens, the alignment goes, and the joint starts hammering itself apart under every wheel that crosses it.
 
-Joint failures are a recognized safety issue. The U.S. Federal Railroad Administration tracks "rail defects at bolted joint" and "joint bar defects" as their own distinct derailment-cause categories, separate from general track geometry problems, and in the most detailed peer-reviewed analysis of U.S. Class I mainline derailment causes (Wang et al., 2020, *ASCE Journal of Transportation Engineering*, using 2006–2015 FRA accident data), broken rails and welds, the same family of joint and rail-continuity failures, were the single most frequent cause of mainline freight derailments over the entire ten-year study period. Joint problems are also slow to develop: a bolt doesn't back off overnight, which means there is a window, often weeks or months long, where the fault exists and could be caught before it causes a derailment.
+Joint failures are a recognized safety issue. The U.S. Federal Railroad Administration tracks "rail defects at bolted joint" and "joint bar defects" as their own distinct derailment-cause categories. A peer-reviewed analysis of 2006–2015 FRA data (Wang et al., 2020, *ASCE Journal of Transportation Engineering*) found that broken rails and welds, the same family of failures, were the most frequent cause of U.S. mainline freight derailments. Joint problems develop slowly. A bolt doesn't back off overnight, so there is a window, often weeks or months, when the fault could be caught before it causes a derailment.
 
-At the moment most of that window goes unused. Joints are checked by eye or by hammer-tap: someone walks the section and inspects it by hand, or a dedicated track-recording vehicle runs the line every so often. Both work, but both are expensive per kilometer of track, and neither watches a joint continuously, a given joint gets looked at every few weeks at best.
+Most of that window goes unused today. Joints are checked by eye or hammer-tap, or by a track-recording vehicle that runs the line every so often. Both work, but both cost a lot per kilometer, and a given joint gets looked at every few weeks at best.
 
-**What loosening looks like:** the short video below shows the joint on this rig running under motor-driven vibration with the fishplate bolts progressively backed off. Watch how the joint's own movement changes as the bolts loosen: [`media/videos/bolt-loosening-vibration-demo.mp4`](media/videos/bolt-loosening-vibration-demo.mp4).
+What loosening looks like: the short video below shows my rig's joint under motor-driven vibration as the bolts are backed off. The joint's own movement changes as they loosen: [`media/videos/bolt-loosening-vibration-demo.mp4`](media/videos/bolt-loosening-vibration-demo.mp4).
 
-**The idea this project tests:** mount a cheap accelerometer directly on the joint, and find out whether a tight joint and a loose joint vibrate differently enough, under repeatable, motor-driven vibration standing in for a passing train, to be told apart automatically, in real time, by a microcontroller.
-
----
-
-## Research Question and Hypothesis
-
-**Research question:** Can the vibration signature of a bolted rail fishplate joint, captured by a low-cost MEMS accelerometer and analyzed in the frequency domain, distinguish a securely tightened joint from one that is not, and can that distinction be made automatically, without a person inspecting the joint?
-
-**Hypothesis:** When a bolted joint is shaken by a repeatable external vibration source, the *distribution* of vibration energy across frequency bands, specifically, the balance between a lower-frequency band and a higher-frequency band in the joint's response, will differ measurably and consistently between a securely tightened joint (3–4 of 4 bolts tight) and a joint that is not secure (0–2 bolts tight, or the fishplate removed entirely). A loose joint has more freedom to move, which damps the higher-frequency response and pushes relatively more energy into the lower-frequency band; a tight joint is more rigidly coupled and does the opposite.
+The idea: mount a cheap accelerometer on the joint and test whether tight and loose joints vibrate differently enough, under the same motor-driven vibration, for a microcontroller to tell them apart in real time.
 
 ---
 
-## Engineering Goal
+## Research question and hypothesis
+
+Research question: Can the vibration signature of a bolted rail fishplate joint, captured by a low-cost MEMS accelerometer and analyzed in the frequency domain, distinguish a securely tightened joint from one that is not, and can that distinction be made automatically, without a person inspecting the joint?
+
+Hypothesis: When a bolted joint is shaken by a repeatable external vibration source, the *distribution* of vibration energy across frequency bands, specifically, the balance between a lower-frequency band and a higher-frequency band in the joint's response, will differ measurably and consistently between a securely tightened joint (3–4 of 4 bolts tight) and a joint that is not secure (0–2 bolts tight, or the fishplate removed entirely). A loose joint has more freedom to move, which damps the higher-frequency response and pushes relatively more energy into the lower-frequency band; a tight joint is more rigidly coupled and does the opposite.
+
+---
+
+## Engineering goal
 
 Build a working bench-scale system that:
 
-1. Physically reproduces a real bolted fishplate joint under controlled, repeatable vibration (a motor-driven mechanism standing in for a passing train), rather than relying only on simulation.
+1. Reproduces a real bolted fishplate joint under controlled, repeatable vibration (a motor-driven mechanism standing in for a passing train).
 2. Samples the joint's vibration fast enough to resolve the frequency content that matters, not just "how hard is it shaking."
 3. Finds a single, well-separated numerical threshold that calls a joint TIGHT or LOOSE from that vibration data, validated against a controlled dataset covering every bolt count from 0 to 4, plus a no-fishplate and a stationary baseline.
 4. Runs that same classification live, on the serial stream from the sensor, with a real-time TIGHT/LOOSE readout instead of only on a saved recording.
 
-This is a bench-scale prototype, not a deployed railway system; the goal is to prove the detection principle works, not to ship hardware for a real track.
+This is a bench-scale prototype. It tests the detection principle and is not meant for a real track.
 
 ---
 
@@ -84,9 +84,9 @@ This is a bench-scale prototype, not a deployed railway system; the goal is to p
 
 ### 1. Building a real joint to test on
 
-A fabricated track section was built with one real bolted fishplate joint, rather than simulating one, because a simulation can't show how real bolt threads and real vibration behave.
+I built a real track section with one bolted fishplate joint, because a simulation can't show how real bolt threads and real vibration behave.
 
-Model railway track is molded plastic and structural I-beams aren't shaped like a rail, so the rail sections were fabricated from 2-inch mild-steel T-section with a flat plate welded along the top to form the rail head, full dimensions and the welding decision are in [`hardware/`](hardware/). This made the rail's cross-section **asymmetric** (the welded top plate is narrower than the base), which turned out to matter a lot for the physics in step 2.
+Model railway track is molded plastic and structural I-beams aren't shaped like a rail, so I made the rail sections from 2-inch mild-steel T-section with a flat plate welded along the top as the rail head. Full dimensions and the welding decision are in [`hardware/`](hardware/). This made the rail's cross-section **asymmetric** (the welded top plate is narrower than the base), which turned out to matter a lot for the physics in step 2.
 
 The joint sits on a plywood base, with a motor-and-cart mechanism ([`hardware/schematic/`](hardware/schematic/), wiring diagram in [`hardware/wiring.drawio`](hardware/wiring.drawio)) providing repeatable, controlled vibration standing in for a passing train, so the same "event" could be reproduced across every bolt-count test. The full parts list, what was actually wired into the final build, quantities corrected down from everything that was purchased along the way, is [`hardware/RailGuard_BOM_AsBuilt.xlsx`](hardware/RailGuard_BOM_AsBuilt.xlsx); component datasheets are in [`specification_sheets/`](specification_sheets/).
 
@@ -108,9 +108,9 @@ f = ────── × \╱ EI / (m·L⁴)
 
 For mild steel (E = 200 GPa, ρ = 7,850 kg/m³), across the spans and end conditions relevant to this rig, this gives a fundamental natural frequency **somewhere between roughly 168 Hz (the whole 609.6 mm track, cantilevered) and about 38 kHz (a single 101.6 mm sleeper-to-sleeper span, clamped at both ends)**, with the most physically realistic case, the whole track simply supported, landing around 470 Hz.
 
-That range mattered because the MPU's accelerometer samples at **1,000 Hz maximum**. By the Nyquist limit, that means it can only resolve frequencies up to about 500 Hz, and realistically less. Almost every case in that frequency table, everything except the very lowest-span, most flexible mounting, sits above what the sensor can actually see. Pointing an FFT at the rail's own ringing frequency would have meant either seeing nothing real, or worse, seeing *aliasing*: a plausible-looking low frequency that doesn't correspond to anything physically real.
+That range mattered because the MPU's accelerometer samples at **1,000 Hz maximum**. By the Nyquist limit, that means it can only resolve frequencies up to about 500 Hz, and realistically less. Almost every case in that frequency table, everything except the very lowest-span, most flexible mounting, sits above what the sensor can actually see. An FFT aimed at the rail's own ringing frequency would show either nothing real or *aliasing*, a plausible-looking low frequency that doesn't exist physically.
 
-**This changed the approach.** Rather than trying to detect a loose bolt from a shift in the *rail's own* resonant frequency, the target became the **joint** itself: the fishplate, bolts, and base moving together as a much heavier, much lower-frequency system. A loose bolt doesn't change the stiffness of the steel rail; it changes how the two rail ends move against each other, and that's a low-frequency signal well within what a 1 kHz accelerometer can resolve. Every FFT and classification step below is built on that redirected target, not the original one.
+That changed the approach. The rail's own resonant frequency was too high for the sensor, so I measured the joint instead: the fishplate, bolts and base moving together as a heavier, lower-frequency system. A loose bolt doesn't change the stiffness of the steel rail. It changes how the two rail ends move against each other, and a 1 kHz accelerometer can resolve that low-frequency signal. Every FFT and classification step below uses this new target.
 
 ### 3. The code, step by step
 
