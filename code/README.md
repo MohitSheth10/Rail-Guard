@@ -22,7 +22,7 @@ The SD card is used to store experiment data rather than relying only on the Ser
 
 Python serial logger used to record the ESP32's output into CSV files.
 
-This is the version actually used to record the datasets in `Accurate Readings/`. It reads the ESP32's own timestamps and watches for stalled or off-rate sampling while it records, which the earlier logger in [`analysis/daq.py`](../analysis/daq.py) doesn't do; that one is kept because the analysis workflow described in [`analysis/README.md`](../analysis/README.md) still references it.
+This is the version used to record the datasets in `Accurate Readings/`. It reads the ESP32's own timestamps and watches for stalled or off-rate sampling while it records, which the earlier logger in [`analysis/daq.py`](../analysis/daq.py) doesn't do; that one is kept because the analysis workflow described in [`analysis/README.md`](../analysis/README.md) still references it.
 
 The logger makes it possible to save a complete experiment and analyse it afterwards.
 
