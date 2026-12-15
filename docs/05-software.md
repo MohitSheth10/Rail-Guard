@@ -60,7 +60,7 @@ baseline files (see [PROBLEMS.md](PROBLEMS.md) and the logbook)
 ### Main tasks, in order
 
 1. **Confirm the tight-vs-loose gap holds up.** The first clamped-board dataset
-shows a clean, consistent drop in vibration as more bolts go in, with badly loose
+shows a consistent drop in vibration as more bolts go in, with badly loose
 (0–1 bolts) clearly separated from reasonably secure (3–4 bolts). The gap between
 3 and 4 bolts is not yet reliably separated; it's smaller than the normal
 run-to-run noise. More repeats are needed before trusting that split.
