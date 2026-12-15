@@ -1,6 +1,6 @@
 # Rail-Guard
 
-**Finding loose railway bolts by listening to how the track shakes.**
+Finding loose railway bolts by listening to how the track shakes.
 
 More by Mohit: [AURA Humanoid](https://github.com/MohitSheth10/Humanoid-Bot) · [Soul Sync](https://github.com/MohitSheth10/Soul-Sync) · Quorum (code not yet released) · [All projects](https://github.com/MohitSheth10?tab=repositories)
 
@@ -26,8 +26,8 @@ To run the analysis scripts, install the Python libraries with `pip install -r r
 
 ## Results at a glance
 
-- A threshold of **0.35** on the 30-60 Hz / 60-100 Hz energy ratio separated tight joints from loose ones in the controlled test data, which supports the hypothesis.
-- Three or four tight bolts: ratio **0.175-0.298**. Zero to two tight bolts or no fishplate: ratio **0.386-5.592**.
+- A threshold of 0.35 on the 30-60 Hz / 60-100 Hz energy ratio separated tight joints from loose ones in the controlled test data, which supports the hypothesis.
+- Three or four tight bolts: ratio 0.175-0.298. Zero to two tight bolts or no fishplate: ratio 0.386-5.592.
 - Tested on one bench joint, three recordings per condition. Telling 3 tight from 4 tight is not reliable, so they are reported together as "secure".
 - Data was recorded in August and September 2026.
 
@@ -63,7 +63,7 @@ The idea: mount a cheap accelerometer on the joint and test whether tight and lo
 
 Research question: Can the vibration signature of a bolted rail fishplate joint, captured by a low-cost MEMS accelerometer and analyzed in the frequency domain, distinguish a securely tightened joint from one that is not, and can that distinction be made automatically, without a person inspecting the joint?
 
-Hypothesis: When a bolted joint is shaken by a repeatable external vibration source, the *distribution* of vibration energy across frequency bands, specifically, the balance between a lower-frequency band and a higher-frequency band in the joint's response, will differ measurably and consistently between a securely tightened joint (3–4 of 4 bolts tight) and a joint that is not secure (0–2 bolts tight, or the fishplate removed entirely). A loose joint has more freedom to move, which damps the higher-frequency response and pushes relatively more energy into the lower-frequency band; a tight joint is more rigidly coupled and does the opposite.
+Hypothesis: When a bolted joint is shaken by a repeatable external vibration source, the *distribution* of vibration energy across frequency bands, that is, the balance between a lower and a higher band, will differ consistently between a securely tightened joint (3–4 of 4 bolts tight) and a joint that is not secure (0–2 bolts tight, or the fishplate removed entirely). A loose joint has more freedom to move, which damps the higher-frequency response and pushes relatively more energy into the lower-frequency band; a tight joint is more rigidly coupled and does the opposite.
 
 ---
 
@@ -86,17 +86,17 @@ This is a bench-scale prototype. It tests the detection principle and is not mea
 
 I built a real track section with one bolted fishplate joint, because a simulation can't show how real bolt threads and real vibration behave.
 
-Model railway track is molded plastic and structural I-beams aren't shaped like a rail, so I made the rail sections from 2-inch mild-steel T-section with a flat plate welded along the top as the rail head. Full dimensions and the welding decision are in [`hardware/`](hardware/). This made the rail's cross-section **asymmetric** (the welded top plate is narrower than the base), which turned out to matter a lot for the physics in step 2.
+Model railway track is molded plastic and structural I-beams aren't shaped like a rail, so I made the rail sections from 2-inch mild-steel T-section with a flat plate welded along the top as the rail head. Full dimensions and the welding decision are in [`hardware/`](hardware/). This made the rail's cross-section **asymmetric (the welded top plate is narrower than the base), which turned out to matter a lot for the physics in step 2.
 
-The joint sits on a plywood base, with a motor-and-cart mechanism ([`hardware/schematic/`](hardware/schematic/), wiring diagram in [`hardware/wiring.drawio`](hardware/wiring.drawio)) providing repeatable, controlled vibration standing in for a passing train, so the same "event" could be reproduced across every bolt-count test. The full parts list, what was actually wired into the final build, quantities corrected down from everything that was purchased along the way, is [`hardware/RailGuard_BOM_AsBuilt.xlsx`](hardware/RailGuard_BOM_AsBuilt.xlsx); component datasheets are in [`specification_sheets/`](specification_sheets/).
+The joint sits on a plywood base, with a motor-and-cart mechanism ([`hardware/schematic/`](hardware/schematic/), wiring diagram in [`hardware/wiring.drawio`](hardware/wiring.drawio)) providing repeatable, controlled vibration standing in for a passing train, so the same "event" could be reproduced across every bolt-count test. The full parts list, with what I actually wired into the final build, is [`hardware/RailGuard_BOM_AsBuilt.xlsx`](hardware/RailGuard_BOM_AsBuilt.xlsx); component datasheets are in [`specification_sheets/`](specification_sheets/).
 
-**Electronics:** an ESP32-S3 Zero as the controller, an MPU-6050/6500 accelerometer reading the joint's vibration, an HX711 amplifier and load cell (for future bolt-force sensing), a microSD module, and an L298N motor driver for the vibration source, soldered onto perfboard rather than left on breadboard jumpers, because jumper wires work loose on a vibrating rig.
+Electronics: an ESP32-S3 Zero as the controller, an MPU-6050/6500 accelerometer reading the joint's vibration, an HX711 amplifier and load cell (for future bolt-force sensing), a microSD module, and an L298N motor driver for the vibration source, soldered onto perfboard because jumper wires work loose on a vibrating rig.
 
 ### 2. The physics first: why the original plan didn't work
 
 Before writing any detection code, I asked what frequency this rail section resonates at and whether the sensor can see it. Checking this first avoided a lot of wasted work.
 
-The rail's cross-section is asymmetric (narrower welded top flange, wider base), so the standard symmetric I-beam formula doesn't apply because the neutral axis (the line the section bends around) isn't at mid-height. Splitting the section into three rectangles and finding the area-weighted centroid puts it at **21.4 mm above the bottom**, about 7 mm lower than the section's geometric mid-height of 28.4 mm. From there, the second moment of area (using the parallel-axis theorem, since each rectangle sits a different distance from the true centroid) comes out to **I = 166,448 mm⁴**. The full worked calculation, piece by piece, is in [`analysis/natural_frequency.py`](analysis/natural_frequency.py) (script) and [`docs/06-theory.md`](docs/06-theory.md) (write-up).
+The rail's cross-section is asymmetric (narrower welded top flange, wider base), so the standard symmetric I-beam formula doesn't apply because the neutral axis (the line the section bends around) isn't at mid-height. Splitting the section into three rectangles and finding the area-weighted centroid puts it at 21.4 mm above the bottom, about 7 mm lower than the section's geometric mid-height of 28.4 mm. From there, the second moment of area (using the parallel-axis theorem, since each rectangle sits a different distance from the true centroid) comes out to I = 166,448 mm⁴. The full worked calculation, piece by piece, is in [`analysis/natural_frequency.py`](analysis/natural_frequency.py) (script) and [`docs/06-theory.md`](docs/06-theory.md) (write-up).
 
 Feeding that into the standard beam natural-frequency formula:
 
@@ -106,9 +106,9 @@ f = ────── × \╱ EI / (m·L⁴)
 2π
 ```
 
-For mild steel (E = 200 GPa, ρ = 7,850 kg/m³), across the spans and end conditions relevant to this rig, this gives a fundamental natural frequency **somewhere between roughly 168 Hz (the whole 609.6 mm track, cantilevered) and about 38 kHz (a single 101.6 mm sleeper-to-sleeper span, clamped at both ends)**, with the most physically realistic case, the whole track simply supported, landing around 470 Hz.
+For mild steel (E = 200 GPa, ρ = 7,850 kg/m³), across the spans and end conditions relevant to this rig, this gives a fundamental natural frequency somewhere between roughly 168 Hz (the whole 609.6 mm track, cantilevered) and about 38 kHz (a single 101.6 mm sleeper-to-sleeper span, clamped at both ends), with the most physically realistic case, the whole track simply supported, landing around 470 Hz.
 
-That range mattered because the MPU's accelerometer samples at **1,000 Hz maximum**. By the Nyquist limit, that means it can only resolve frequencies up to about 500 Hz, and realistically less. Almost every case in that frequency table, everything except the very lowest-span, most flexible mounting, sits above what the sensor can actually see. An FFT aimed at the rail's own ringing frequency would show either nothing real or *aliasing*, a plausible-looking low frequency that doesn't exist physically.
+That range mattered because the MPU's accelerometer samples at 1,000 Hz maximum. By the Nyquist limit, that means it can only resolve frequencies up to about 500 Hz, and realistically less. Almost every case in that frequency table, everything except the very lowest-span, most flexible mounting, sits above what the sensor can actually see. An FFT aimed at the rail's own ringing frequency would show either nothing real or *aliasing*, a plausible-looking low frequency that doesn't exist physically.
 
 That changed the approach. The rail's own resonant frequency was too high for the sensor, so I measured the joint instead: the fishplate, bolts and base moving together as a heavier, lower-frequency system. A loose bolt doesn't change the stiffness of the steel rail. It changes how the two rail ends move against each other, and a 1 kHz accelerometer can resolve that low-frequency signal. Every FFT and classification step below uses this new target.
 
@@ -116,9 +116,9 @@ That changed the approach. The rail's own resonant frequency was too high for th
 
 I built the firmware and analysis tools one at a time, each solving a problem the previous one exposed, ending at the live tool the project runs now. In order:
 
-Step 1, check the sensor responds: [`code/MPU_Test/MPU_Test.ino`](code/MPU_Test/MPU_Test.ino) is the first sketch: wake the MPU over I2C and print raw X/Y/Z accelerometer counts once every half-second. It originally wired the sensor to GPIO 6/7. This step's only job was answering "is this chip actually talking to the board", and it also surfaced the first real hardware problem: reading the sensor's WHO_AM_I identification register returned `0x70`, not the `0x68` a true MPU-6050 should report. The board was actually an **MPU-6500**, sold under the MPU-6050 name on the same GY-521 module, mostly register-compatible, but with its low-pass filter configuration living in a different register, so every sketch after this one checks the chip's real identity at startup instead of assuming.
+Step 1, check the sensor responds: [`code/MPU_Test/MPU_Test.ino`](code/MPU_Test/MPU_Test.ino) is the first sketch: wake the MPU over I2C and print raw X/Y/Z accelerometer counts once every half-second. It originally wired the sensor to GPIO 6/7. This step only had to show that the chip talks to the board, and it also exposed the first hardware problem: reading the sensor's WHO_AM_I identification register returned `0x70`, not the `0x68` a true MPU-6050 should report. The board was an MPU-6500, sold under the MPU-6050 name on the same GY-521 module. It is mostly register-compatible, but its low-pass filter setting is in a different register, so every sketch after this one checks the chip's identity at startup.
 
-Step 2, sample fast enough: Basic `delay(500)`-based reads are nowhere near fast enough to catch vibration in the 30–100 Hz range this project targets (step 2 above explains why that range, not a higher one, is the right target). [`code/mpu6050_1khz_stream/mpu6050_1khz_stream.ino`](code/mpu6050_1khz_stream/mpu6050_1khz_stream.ino) is the sketch this project actually runs: it moves the sensor to its final wiring (SDA=GPIO8, SCL=GPIO9), configures the correct accelerometer registers for the MPU-6500 (±8g full-scale range, widest available filter bandwidth, 1000 Hz output rate, the accelerometer's hardware maximum), and uses an absolute-deadline scheduler (no `delay()` anywhere in the sample loop) to keep every sample within microseconds of its ideal 1 ms interval. It streams one line per sample, `sample_index,micros,ax,ay,az`, over serial, continuously, for as long as a PC logger is listening.
+Step 2, sample fast enough: Basic `delay(500)` reads are far too slow to catch vibration in the 30–100 Hz range this project targets (section 2 above explains why that range is the right target). [`code/mpu6050_1khz_stream/mpu6050_1khz_stream.ino`](code/mpu6050_1khz_stream/mpu6050_1khz_stream.ino) is the sketch the project runs: it moves the sensor to its final wiring (SDA=GPIO8, SCL=GPIO9), configures the correct accelerometer registers for the MPU-6500 (±8g full-scale range, widest available filter bandwidth, 1000 Hz output rate, the accelerometer's hardware maximum), and uses an absolute-deadline scheduler (no `delay()` anywhere in the sample loop) to keep every sample within microseconds of its ideal 1 ms interval. It streams one line per sample, `sample_index,micros,ax,ay,az`, over serial, continuously, for as long as a PC logger is listening.
 
 Step 3, get the stream onto a computer: [`analysis/daq.py`](analysis/daq.py) is the PC-side logger: it opens the serial port at 115200 baud, reads the stream, and writes every row to a timestamped CSV, auto-detecting whether one or two sensors are streaming from the column count. It also averages the first 100 samples as a per-axis zero point and subtracts it from everything after, so the raw counts in the CSV are already roughly centered around zero instead of sitting on top of whatever gravity offset the sensor happens to be mounted at.
 
@@ -126,9 +126,9 @@ Step 4, turn raw numbers into frequency content: [`analysis/fft_analysis.py`](an
 
 Step 5, find the number that separates tight from loose: this is the main result, described in section 4 below and in [`analysis/README.md`](analysis/README.md). [`analysis/classify_tightness.py`](analysis/classify_tightness.py) takes the band-energy numbers from step 4 and applies a single tuned threshold to call a reading TIGHT or LOOSE, plus an experimental finer-grained bolt-count estimate.
 
-Step 6, check that the separation is not luck: [`analysis/statistical_analysis.py`](analysis/statistical_analysis.py) runs the classifier's core ratio across every 0–4 bolt reading collected, and tests the result with a one-way ANOVA and a Kruskal-Wallis test (which doesn't assume normally-distributed data, a better fit given only 3 repeats per bolt count), plus pairwise Mann-Whitney U tests between each adjacent bolt count. It states what n=3 per group can and cannot prove, in the Observation section below.
+Step 6, check that the separation is not luck: [`analysis/statistical_analysis.py`](analysis/statistical_analysis.py) runs the classifier's ratio across every 0–4 bolt reading collected, and tests the result with a one-way ANOVA and a Kruskal-Wallis test (which doesn't assume normally-distributed data, a better fit given only 3 repeats per bolt count), plus pairwise Mann-Whitney U tests between each adjacent bolt count. It states what n=3 per group can and cannot prove, in the Observation section below.
 
-Step 7, make it live: [`analysis/liveclassifytightness.py`](analysis/liveclassifytightness.py) is the current, final tool: instead of reading a finished CSV, it connects directly to the ESP32's serial stream, keeps a rolling 2-second window of the most recent samples, and re-runs the exact same tuned FFT and classification logic from steps 4–5 twice a second, live, in a small on-screen GUI with a big colored TIGHT/LOOSE readout, the bolt-count estimate, and the underlying numbers. It imports its constants directly from `fft_analysis.py` and `classify_tightness.py` rather than duplicating any tuned values, so re-tuning the threshold in one place updates the live tool automatically.
+Step 7, make it live: [`analysis/liveclassifytightness.py`](analysis/liveclassifytightness.py) is the final tool. It connects directly to the ESP32's serial stream, keeps a rolling 2-second window of the most recent samples, and re-runs the same tuned FFT and classification logic from steps 4–5 twice a second, live, in a small on-screen GUI with a big colored TIGHT/LOOSE readout, the bolt-count estimate, and the underlying numbers. It imports its constants directly from `fft_analysis.py` and `classify_tightness.py` rather than duplicating any tuned values, so re-tuning the threshold in one place updates the live tool automatically.
 
 (A parallel, independent track tested a microSD logging path, [`code/SD_Card_Test/SDCardReaderTest.ino`](code/SD_Card_Test/SDCardReaderTest.ino), for onboard data storage without a PC tether; it's tested and working but not yet wired into the main detection pipeline above.)
 
@@ -142,7 +142,7 @@ What holds up is the ratio of vibration energy in the 30–60 Hz band to the ene
 ratio = (energy in 30-60 Hz band) / (energy in 60-100 Hz band)
 ```
 
-A securely tightened joint is more rigidly coupled and puts most of its shake into the faster ~79 Hz echo, so this ratio comes out **low**. A joint that isn't properly secured, 0, 1, or 2 bolts tight, or no fishplate at all, has more freedom to move, damping the higher-frequency response and leaving relatively more energy sitting in the slower ~39 Hz band, so the ratio comes out **high**. The detection is built on this band ratio, not on raw loudness or a single peak frequency.
+A securely tightened joint is more rigidly coupled and puts most of its shake into the faster ~79 Hz echo, so this ratio comes out low. A joint that isn't properly secured, 0, 1, or 2 bolts tight, or no fishplate at all, has more freedom to move, damping the higher-frequency response and leaving relatively more energy sitting in the slower ~39 Hz band, so the ratio comes out high. The detection is built on this band ratio, not on raw loudness or a single peak frequency.
 
 ### 5. Finding and fixing a systematic error
 
@@ -156,7 +156,7 @@ With the board-drift bug fixed, a controlled dataset was collected: **0, 1, 2, 3
 
 Running the 30–60 Hz / 60–100 Hz ratio (Section 4 above) across every reading in that dataset:
 
-- **Every 3–4 bolt (secure) reading scored below 0.30.**
+- Every 3–4 bolt (secure) reading scored below 0.30.
 - **Every not-secure reading (0–2 bolts, or no fishplate) scored above 0.38.**
 - That is a clear gap on both sides; the working TIGHT/LOOSE threshold was set at **0.35**, right in the middle of it.
 - Every vibrating reading had an RMS of at least about 10,300 counts, while the motor-off recordings read only about 47-70, so a simple RMS floor (`MIN_RMS`) flags "not enough vibration to judge" before any TIGHT/LOOSE call is attempted.
