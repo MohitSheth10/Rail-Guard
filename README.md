@@ -8,6 +8,8 @@ A bench-scale prototype. An accelerometer sits on a bolted rail joint, a motor s
 
 Summary: An individual project. I designed and built the rig, recorded how a bench-scale rail joint vibrates with 0 to 4 bolts tight, and wrote software that calls the joint TIGHT or LOOSE live from the vibration data. The test data supported the hypothesis, which suggests a possible real-world use.
 
+Accepted to Indian National Science and Engineering Fair.
+
 ---
 
 ## Where to find things
